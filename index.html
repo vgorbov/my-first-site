@@ -1,15 +1,78 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <title>Мой первый сайт</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Генератор подтверждающего документа</title>
   <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 </head>
 <body>
-  <h1>Привет, GitHub Pages!</h1>
-  <p>Это мой первый выложенный сайт.</p>
-  <button id="clickMe">Нажми меня</button>
-  <p id="output"></p>
+  <main class="container">
+    <h1>Подтверждающий документ (PDF)</h1>
+    <p class="lead">
+      Заполните данные клиента, при необходимости получите платеж из GetCourse API и скачайте готовый PDF.
+    </p>
+
+    <form id="certificateForm" class="card">
+      <h2>1) Данные получателя</h2>
+      <label>
+        ФИО
+        <input type="text" id="fullName" required placeholder="Иванов Иван Иванович" />
+      </label>
+
+      <label>
+        Email
+        <input type="email" id="email" required placeholder="name@example.com" />
+      </label>
+
+      <label>
+        Телефон
+        <input type="tel" id="phone" required placeholder="+7 (900) 000-00-00" />
+      </label>
+
+      <h2>2) Настройки GetCourse API (только чтение)</h2>
+      <label>
+        URL API-метода (пример: https://ВАШ_АККАУНТ.getcourse.ru/pl/api/...)
+        <input type="url" id="apiUrl" placeholder="https://example.getcourse.ru/pl/api/..." />
+      </label>
+
+      <label>
+        API ключ (не сохраняется)
+        <input type="password" id="apiToken" placeholder="Вставьте ключ API" autocomplete="off" />
+      </label>
+
+      <button type="button" id="loadPaymentBtn" class="secondary">Подтянуть данные оплаты из API</button>
+
+      <h2>3) Данные оплаты</h2>
+      <label>
+        Дата оплаты
+        <input type="date" id="paymentDate" required />
+      </label>
+
+      <label>
+        Сумма оплаты (₽)
+        <input type="number" id="paymentAmount" min="0" step="0.01" required placeholder="10000" />
+      </label>
+
+      <label>
+        Номер/ID платежа (необязательно)
+        <input type="text" id="paymentId" placeholder="PAY-12345" />
+      </label>
+
+      <button type="submit">Скачать PDF документ</button>
+      <p id="status" class="status"></p>
+    </form>
+
+    <section class="card notes">
+      <h2>Как это работает</h2>
+      <ul>
+        <li>Форма собирает ФИО, email и телефон клиента.</li>
+        <li>По кнопке можно запросить данные из GetCourse API (если endpoint настроен корректно).</li>
+        <li>Нажмите «Скачать PDF документ», чтобы получить готовую справку.</li>
+      </ul>
+    </section>
+  </main>
 
   <script src="script.js"></script>
 </body>
